@@ -1,0 +1,384 @@
+{
+  "clientName": "Thunder Client",
+  "collectionName": "The Global Kitchen API",
+  "collectionId": "global-kitchen-v1",
+  "dateExported": "2026-05-18",
+  "version": "1.2",
+  "folders": [
+    {
+      "id": "folder-recipes",
+      "name": "Recipes",
+      "containerId": ""
+    },
+    {
+      "id": "folder-filters",
+      "name": "Filtering, Sorting & Pagination",
+      "containerId": ""
+    },
+    {
+      "id": "folder-errors",
+      "name": "Error Cases",
+      "containerId": ""
+    }
+  ],
+  "requests": [
+    {
+      "id": "req-01",
+      "colId": "global-kitchen-v1",
+      "containerId": "folder-recipes",
+      "name": "Health Check",
+      "url": "http://localhost:5000/",
+      "method": "GET",
+      "sortNum": 10,
+      "headers": [],
+      "params": [],
+      "body": { "type": "none", "raw": "" },
+      "tests": [
+        { "type": "res-code", "custom": "", "action": "equal", "value": "200" }
+      ]
+    },
+    {
+      "id": "req-02",
+      "colId": "global-kitchen-v1",
+      "containerId": "folder-recipes",
+      "name": "GET All Recipes",
+      "url": "http://localhost:5000/api/v1/recipes",
+      "method": "GET",
+      "sortNum": 20,
+      "headers": [],
+      "params": [],
+      "body": { "type": "none", "raw": "" },
+      "tests": [
+        { "type": "res-code", "custom": "", "action": "equal", "value": "200" },
+        { "type": "res-body", "custom": "", "action": "contains", "value": "success" }
+      ]
+    },
+    {
+      "id": "req-03",
+      "colId": "global-kitchen-v1",
+      "containerId": "folder-recipes",
+      "name": "POST Create Recipe",
+      "url": "http://localhost:5000/api/v1/recipes",
+      "method": "POST",
+      "sortNum": 30,
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" }
+      ],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"title\": \"Spicy Chicken Stir-Fry\",\n  \"ingredients\": [\n    \"300g chicken breast (sliced)\",\n    \"2 tbsp soy sauce\",\n    \"1 tbsp oyster sauce\",\n    \"1 red bell pepper (sliced)\",\n    \"3 garlic cloves (minced)\",\n    \"1 tsp sesame oil\",\n    \"1 tsp cornstarch\"\n  ],\n  \"instructions\": \"Marinate chicken in soy sauce and cornstarch for 10 minutes. Heat oil in a wok over high heat. Add garlic and stir-fry for 30 seconds. Add chicken and cook for 5 minutes. Add bell pepper and oyster sauce. Toss everything for 3 more minutes. Drizzle sesame oil and serve with rice.\",\n  \"cookingTime\": 20,\n  \"difficulty\": \"Easy\",\n  \"category\": \"Dinner\"\n}"
+      },
+      "tests": [
+        { "type": "res-code", "custom": "", "action": "equal", "value": "201" },
+        { "type": "res-body", "custom": "", "action": "contains", "value": "Recipe created successfully" }
+      ]
+    },
+    {
+      "id": "req-04",
+      "colId": "global-kitchen-v1",
+      "containerId": "folder-recipes",
+      "name": "GET Single Recipe by ID",
+      "url": "http://localhost:5000/api/v1/recipes/PASTE_RECIPE_ID_HERE",
+      "method": "GET",
+      "sortNum": 40,
+      "headers": [],
+      "params": [],
+      "body": { "type": "none", "raw": "" },
+      "tests": [
+        { "type": "res-code", "custom": "", "action": "equal", "value": "200" }
+      ]
+    },
+    {
+      "id": "req-05",
+      "colId": "global-kitchen-v1",
+      "containerId": "folder-recipes",
+      "name": "PATCH Update Recipe",
+      "url": "http://localhost:5000/api/v1/recipes/PASTE_RECIPE_ID_HERE",
+      "method": "PATCH",
+      "sortNum": 50,
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" }
+      ],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"cookingTime\": 30,\n  \"difficulty\": \"Medium\"\n}"
+      },
+      "tests": [
+        { "type": "res-code", "custom": "", "action": "equal", "value": "200" },
+        { "type": "res-body", "custom": "", "action": "contains", "value": "Recipe updated successfully" }
+      ]
+    },
+    {
+      "id": "req-06",
+      "colId": "global-kitchen-v1",
+      "containerId": "folder-recipes",
+      "name": "DELETE Recipe",
+      "url": "http://localhost:5000/api/v1/recipes/PASTE_RECIPE_ID_HERE",
+      "method": "DELETE",
+      "sortNum": 60,
+      "headers": [],
+      "params": [],
+      "body": { "type": "none", "raw": "" },
+      "tests": [
+        { "type": "res-code", "custom": "", "action": "equal", "value": "200" },
+        { "type": "res-body", "custom": "", "action": "contains", "value": "Recipe deleted successfully" }
+      ]
+    },
+    {
+      "id": "req-07",
+      "colId": "global-kitchen-v1",
+      "containerId": "folder-filters",
+      "name": "Filter by Category (Dinner)",
+      "url": "http://localhost:5000/api/v1/recipes?category=Dinner",
+      "method": "GET",
+      "sortNum": 70,
+      "headers": [],
+      "params": [
+        { "name": "category", "value": "Dinner" }
+      ],
+      "body": { "type": "none", "raw": "" },
+      "tests": [
+        { "type": "res-code", "custom": "", "action": "equal", "value": "200" }
+      ]
+    },
+    {
+      "id": "req-08",
+      "colId": "global-kitchen-v1",
+      "containerId": "folder-filters",
+      "name": "Filter by Difficulty (Easy)",
+      "url": "http://localhost:5000/api/v1/recipes?difficulty=Easy",
+      "method": "GET",
+      "sortNum": 80,
+      "headers": [],
+      "params": [
+        { "name": "difficulty", "value": "Easy" }
+      ],
+      "body": { "type": "none", "raw": "" },
+      "tests": [
+        { "type": "res-code", "custom": "", "action": "equal", "value": "200" }
+      ]
+    },
+    {
+      "id": "req-09",
+      "colId": "global-kitchen-v1",
+      "containerId": "folder-filters",
+      "name": "Filter by Category + Difficulty",
+      "url": "http://localhost:5000/api/v1/recipes?category=Dinner&difficulty=Easy",
+      "method": "GET",
+      "sortNum": 90,
+      "headers": [],
+      "params": [
+        { "name": "category", "value": "Dinner" },
+        { "name": "difficulty", "value": "Easy" }
+      ],
+      "body": { "type": "none", "raw": "" },
+      "tests": [
+        { "type": "res-code", "custom": "", "action": "equal", "value": "200" }
+      ]
+    },
+    {
+      "id": "req-10",
+      "colId": "global-kitchen-v1",
+      "containerId": "folder-filters",
+      "name": "Search by Title (pizza)",
+      "url": "http://localhost:5000/api/v1/recipes?search=pizza",
+      "method": "GET",
+      "sortNum": 100,
+      "headers": [],
+      "params": [
+        { "name": "search", "value": "pizza" }
+      ],
+      "body": { "type": "none", "raw": "" },
+      "tests": [
+        { "type": "res-code", "custom": "", "action": "equal", "value": "200" }
+      ]
+    },
+    {
+      "id": "req-11",
+      "colId": "global-kitchen-v1",
+      "containerId": "folder-filters",
+      "name": "Pagination (Page 1, Limit 3)",
+      "url": "http://localhost:5000/api/v1/recipes?page=1&limit=3",
+      "method": "GET",
+      "sortNum": 110,
+      "headers": [],
+      "params": [
+        { "name": "page", "value": "1" },
+        { "name": "limit", "value": "3" }
+      ],
+      "body": { "type": "none", "raw": "" },
+      "tests": [
+        { "type": "res-code", "custom": "", "action": "equal", "value": "200" },
+        { "type": "res-body", "custom": "", "action": "contains", "value": "totalPages" }
+      ]
+    },
+    {
+      "id": "req-12",
+      "colId": "global-kitchen-v1",
+      "containerId": "folder-filters",
+      "name": "Sort by cookingTime Ascending",
+      "url": "http://localhost:5000/api/v1/recipes?sortBy=cookingTime&order=asc",
+      "method": "GET",
+      "sortNum": 120,
+      "headers": [],
+      "params": [
+        { "name": "sortBy", "value": "cookingTime" },
+        { "name": "order", "value": "asc" }
+      ],
+      "body": { "type": "none", "raw": "" },
+      "tests": [
+        { "type": "res-code", "custom": "", "action": "equal", "value": "200" }
+      ]
+    },
+    {
+      "id": "req-13",
+      "colId": "global-kitchen-v1",
+      "containerId": "folder-filters",
+      "name": "Sort by Title A-Z",
+      "url": "http://localhost:5000/api/v1/recipes?sortBy=title&order=asc",
+      "method": "GET",
+      "sortNum": 130,
+      "headers": [],
+      "params": [
+        { "name": "sortBy", "value": "title" },
+        { "name": "order", "value": "asc" }
+      ],
+      "body": { "type": "none", "raw": "" },
+      "tests": [
+        { "type": "res-code", "custom": "", "action": "equal", "value": "200" }
+      ]
+    },
+    {
+      "id": "req-14",
+      "colId": "global-kitchen-v1",
+      "containerId": "folder-filters",
+      "name": "Combined Query (Dinner, Easy, page 1, sort cookingTime asc)",
+      "url": "http://localhost:5000/api/v1/recipes?category=Dinner&difficulty=Easy&page=1&limit=5&sortBy=cookingTime&order=asc",
+      "method": "GET",
+      "sortNum": 140,
+      "headers": [],
+      "params": [
+        { "name": "category", "value": "Dinner" },
+        { "name": "difficulty", "value": "Easy" },
+        { "name": "page", "value": "1" },
+        { "name": "limit", "value": "5" },
+        { "name": "sortBy", "value": "cookingTime" },
+        { "name": "order", "value": "asc" }
+      ],
+      "body": { "type": "none", "raw": "" },
+      "tests": [
+        { "type": "res-code", "custom": "", "action": "equal", "value": "200" }
+      ]
+    },
+    {
+      "id": "req-15",
+      "colId": "global-kitchen-v1",
+      "containerId": "folder-errors",
+      "name": "POST Missing Required Fields (400)",
+      "url": "http://localhost:5000/api/v1/recipes",
+      "method": "POST",
+      "sortNum": 150,
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" }
+      ],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"title\": \"Incomplete Recipe\"\n}"
+      },
+      "tests": [
+        { "type": "res-code", "custom": "", "action": "equal", "value": "400" },
+        { "type": "res-body", "custom": "", "action": "contains", "value": "fail" }
+      ]
+    },
+    {
+      "id": "req-16",
+      "colId": "global-kitchen-v1",
+      "containerId": "folder-errors",
+      "name": "POST Invalid Enum Value (400)",
+      "url": "http://localhost:5000/api/v1/recipes",
+      "method": "POST",
+      "sortNum": 160,
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" }
+      ],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"title\": \"Bad Recipe\",\n  \"ingredients\": [\"water\"],\n  \"instructions\": \"Just add water and stir well.\",\n  \"cookingTime\": 5,\n  \"difficulty\": \"SuperEasy\",\n  \"category\": \"Dinner\"\n}"
+      },
+      "tests": [
+        { "type": "res-code", "custom": "", "action": "equal", "value": "400" }
+      ]
+    },
+    {
+      "id": "req-17",
+      "colId": "global-kitchen-v1",
+      "containerId": "folder-errors",
+      "name": "GET Invalid ObjectId (400)",
+      "url": "http://localhost:5000/api/v1/recipes/not-a-valid-id",
+      "method": "GET",
+      "sortNum": 170,
+      "headers": [],
+      "params": [],
+      "body": { "type": "none", "raw": "" },
+      "tests": [
+        { "type": "res-code", "custom": "", "action": "equal", "value": "400" }
+      ]
+    },
+    {
+      "id": "req-18",
+      "colId": "global-kitchen-v1",
+      "containerId": "folder-errors",
+      "name": "GET Non-Existent Recipe (404)",
+      "url": "http://localhost:5000/api/v1/recipes/665e1f4a2b3c4d5e6f7a0000",
+      "method": "GET",
+      "sortNum": 180,
+      "headers": [],
+      "params": [],
+      "body": { "type": "none", "raw": "" },
+      "tests": [
+        { "type": "res-code", "custom": "", "action": "equal", "value": "404" },
+        { "type": "res-body", "custom": "", "action": "contains", "value": "not found" }
+      ]
+    },
+    {
+      "id": "req-19",
+      "colId": "global-kitchen-v1",
+      "containerId": "folder-errors",
+      "name": "GET Unknown Route (404)",
+      "url": "http://localhost:5000/api/v1/unknown-route",
+      "method": "GET",
+      "sortNum": 190,
+      "headers": [],
+      "params": [],
+      "body": { "type": "none", "raw": "" },
+      "tests": [
+        { "type": "res-code", "custom": "", "action": "equal", "value": "404" },
+        { "type": "res-body", "custom": "", "action": "contains", "value": "does not exist" }
+      ]
+    },
+    {
+      "id": "req-20",
+      "colId": "global-kitchen-v1",
+      "containerId": "folder-errors",
+      "name": "PATCH No Valid Fields (400)",
+      "url": "http://localhost:5000/api/v1/recipes/PASTE_RECIPE_ID_HERE",
+      "method": "PATCH",
+      "sortNum": 200,
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" }
+      ],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"unknownField\": \"value\"\n}"
+      },
+      "tests": [
+        { "type": "res-code", "custom": "", "action": "equal", "value": "400" }
+      ]
+    }
+  ]
+}
